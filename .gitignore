@@ -1,0 +1,9 @@
+# Dependencies
+node_modules/
+
+# Backend build output
+server/dist/
+
+# Environment variables
+.env
+.env.*
