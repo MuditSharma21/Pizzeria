@@ -2,13 +2,16 @@ import express from "express";
 import connectDB from "./config/db";
 import pizzaRoutes from "./routes/pizzaRoutes";
 import ingredientRoutes from "./routes/ingredientRoutes";
+import cors from "cors";
 
 const app = express();
+
+app.use(cors())
 
 app.use("/pizzas", pizzaRoutes)
 app.use("/ingredients", ingredientRoutes)
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.get("/", (req, res) => {
     res.send("Pizzeria backend is running")
