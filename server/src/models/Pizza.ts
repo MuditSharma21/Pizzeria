@@ -12,5 +12,6 @@ const pizzaSchema = new mongoose.Schema({
 })
 
 const Pizza = mongoose.model("Pizza", pizzaSchema)
+export type PizzaData = mongoose.InferSchemaType<typeof pizzaSchema>;
 
 export default Pizza
