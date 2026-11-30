@@ -1,7 +1,11 @@
 import express from "express";
 import connectDB from "./config/db";
+import pizzaRoutes from "./routes/pizzaRoutes";
 
 const app = express();
+
+app.use("/pizzas", pizzaRoutes)
+
 const PORT = 3000;
 
 app.get("/", (req, res) => {
