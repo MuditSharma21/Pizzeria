@@ -42,6 +42,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     const clearCart = () => {
         setCartItems([])
+        setCartIngredients([])
     }
 
     const addIngredientsToCart = (ingredients: Ingredient[]) => {

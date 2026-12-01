@@ -5,6 +5,8 @@ import { useCart } from "../context/CartContext";
 function Cart() {
     const { cartItems, clearCart, cartIngredients } = useCart()
     const [showIngredients, setShowIngredients] = useState(false)
+    const [confirmation, setConfirmation] = useState("")
+    const [orderPlaced, setOrderPlaced] = useState(false)
 
     const pizzaTotal = cartItems.reduce(
         (sum, item) => sum + item.pizza.price * item.quantity, 0
@@ -15,12 +17,36 @@ function Cart() {
     )
 
     const total = pizzaTotal + ingredientsTotal
+
+    const handlePay = () => {
+        if (cartItems.length === 0 && cartIngredients.length === 0) {
+            setConfirmation("Your cart is empty.")
+        }
+
+        setConfirmation(`Order confirmed! Total: ₹${total.toFixed(2)}`)
+
+        clearCart()
+        localStorage.removeItem("selectedIngredients")
+        setOrderPlaced(true)
+    }
+
+    const handleClearCart = () => {
+        clearCart()
+        localStorage.removeItem("selectedIngredients")
+    }
     
     return (
         <div className="container py-4">
             <h1 className="mb-4">My Cart</h1>
 
-            {cartItems.length === 0 && cartIngredients.length === 0 ? (
+            {confirmation && (
+                <div className="alert alert-success">
+                    {confirmation}
+                </div>
+            )}
+
+            {!orderPlaced && (
+                cartItems.length === 0 && cartIngredients.length === 0 ? (
                 <p>Your cart is empty.</p>
             ) : (
                 <>
@@ -130,13 +156,14 @@ function Cart() {
                                 <button
                                     type="button"
                                     className="btn btn-warning flex-grow-1"
+                                    onClick={handlePay}
                                 >
                                     Pay
                                 </button>
 
                                 <button
                                     type="button"
-                                    onClick={clearCart}
+                                    onClick={handleClearCart}
                                     className="btn btn-dark flex-grow-1"
                                 >
                                     Clear
@@ -145,7 +172,7 @@ function Cart() {
                         </div>
                     </div>
                 </>
-            )}
+            ))}
         </div>
     )
 }
