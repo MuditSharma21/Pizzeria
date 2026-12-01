@@ -1,48 +1,27 @@
-import { useEffect, useState } from 'react';
-import './App.css'
-import { getPizzas } from './services/pizzaServices';
-import type { Pizza } from './types/Pizza';
+import { Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import OrderPizza from "./pages/OrderPizza";
+import BuildYourPizza from "./pages/BuildYourPizza";
+import Navbar from "./components/Navbar";
+import { CartProvider } from "./context/CartContext";
+import Cart from "./pages/Cart";
 
-function App() {
-  const [pizzas, setPizzas] = useState<Pizza[]>([])
-  const [error, setError] = useState("")
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const loadPizzas = async () => {
-      try {
-        const data = await getPizzas()
-        setPizzas(data)
-      } catch (error) {
-        setError("Failed to load pizzas")
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    loadPizzas()
-  }, [])
-
-  if (loading) {
-    return <p>Loading pizzas...</p>
-  }
+function App () {
   
-  if (error) {
-    return <p>{error}</p>
-  }
-  
-  return(
-    <div>
-      <h1>Pizzeria</h1>
+  return (
+    <CartProvider>
+      <>
+        <Navbar />
 
-      {pizzas.map((pizza) => (
-        <div key={pizza.id}>
-          <h2>{pizza.name}</h2>
-          <p>{pizza.price}</p>
-        </div>
-      ))}
-    </div>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/order-pizza" element={<OrderPizza />} />
+          <Route path="build-your-pizza" element={<BuildYourPizza />} />
+          <Route path="/cart" element={<Cart />}/>
+        </Routes>
+      </>
+    </CartProvider>
   )
 }
 
-export default App
+export default App;
