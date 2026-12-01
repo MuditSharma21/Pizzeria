@@ -12,11 +12,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
         return savedCart ? JSON.parse(savedCart) as CartItem[] : []
     })
-    const [cartIngredients, setCartIngredients] = useState<Ingredient[]>([])
+    const [cartIngredients, setCartIngredients] = useState<Ingredient[]>(() => {
+    const savedIngredients = localStorage.getItem("cartIngredients");
+
+    return savedIngredients ? (JSON.parse(savedIngredients) as Ingredient[]) : [];
+});
 
     useEffect(() => {
         localStorage.setItem("cartItem", JSON.stringify(cartItems))
-    }, [cartItems])
+        localStorage.setItem("cartIngredients", JSON.stringify(cartIngredients))
+    }, [cartItems, cartIngredients])
 
     const addToCart = (pizza: Pizza) => {
         setCartItems((currentItems) => {
