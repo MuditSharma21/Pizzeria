@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build & output directories
+build/
+dist/
+.next/
+out/
+
+# Package manager lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Test coverage & cache
+coverage/
+.cache/
+.eslintcache
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Public assets & minified files
+public/
+*.min.js
+*.min.css

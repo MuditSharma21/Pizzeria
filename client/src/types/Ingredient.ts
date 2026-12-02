@@ -1,6 +1,6 @@
 export type Ingredient = {
-    id: number;
-    tname: string;
-    price: number;
-    image: string;
-}
+  id: number;
+  tname: string;
+  price: number;
+  image: string;
+};

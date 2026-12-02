@@ -20,7 +20,7 @@ const ingredients: IngredientData[] = [
     tname: "Black beans",
     price: 45,
     image:
-      "https://thumb1.shutterstock.com/display_pic_with_logo/180783430/755093356/stock-photo-black-beans-grain-on-white-background-755093356.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2ns83t3LfBMojFNVD_qCZUmEdc9KeSaMaP71lgti56g&s=10",
   },
   {
     id: 104,

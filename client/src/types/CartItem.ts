@@ -1,6 +1,6 @@
-import type { Pizza } from "./Pizza"
+import type { Pizza } from "./Pizza";
 
 export type CartItem = {
-    pizza: Pizza;
-    quantity: number
-}
+  pizza: Pizza;
+  quantity: number;
+};

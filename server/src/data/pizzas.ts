@@ -16,7 +16,13 @@ const pizzas: PizzaData[] = [
       "pizza sauce seasoning",
       "cheese",
     ],
-    topping: ["Paneer", "Fried Onion", "Green olive", "Capsicum", "Red peprika"],
+    topping: [
+      "Paneer",
+      "Fried Onion",
+      "Green olive",
+      "Capsicum",
+      "Red peprika",
+    ],
   },
   {
     id: "0002",

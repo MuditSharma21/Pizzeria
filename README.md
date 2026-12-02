@@ -1,4 +1,3 @@
-
 # Pizzeria
 
 A full-stack pizza ordering application where users can browse pizzas, build a custom pizza by selecting ingredients, and manage their cart.
@@ -17,6 +16,7 @@ A full-stack pizza ordering application where users can browse pizzas, build a c
 ## Tech Stack
 
 **Frontend**
+
 - React 19
 - TypeScript
 - Vite
@@ -26,6 +26,7 @@ A full-stack pizza ordering application where users can browse pizzas, build a c
 - Axios
 
 **Backend**
+
 - Node.js
 - Express 5
 - TypeScript
@@ -97,29 +98,29 @@ Open the local URL printed by Vite.
 
 Run these commands from the `client` directory.
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Type-check and build the frontend |
-| `npm run lint` | Run ESLint |
-| `npm run preview` | Preview the production build |
+| Command           | Description                       |
+| ----------------- | --------------------------------- |
+| `npm run dev`     | Start the Vite development server |
+| `npm run build`   | Type-check and build the frontend |
+| `npm run lint`    | Run ESLint                        |
+| `npm run preview` | Preview the production build      |
 
 ### Server
 
 Run these commands from the `server` directory.
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Compile and run the backend in development mode |
-| `npm run seed` | Compile and run the database seed script |
-| `npm test` | Runs the placeholder test script; no tests are configured |
+| Command        | Description                                               |
+| -------------- | --------------------------------------------------------- |
+| `npm run dev`  | Compile and run the backend in development mode           |
+| `npm run seed` | Compile and run the database seed script                  |
+| `npm test`     | Runs the placeholder test script; no tests are configured |
 
 ## API Endpoints
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| `GET` | `/pizzas` | Retrieve the pizza menu |
-| `GET` | `/ingredients` | Retrieve available ingredients |
+| Method | Endpoint       | Purpose                        |
+| ------ | -------------- | ------------------------------ |
+| `GET`  | `/pizzas`      | Retrieve the pizza menu        |
+| `GET`  | `/ingredients` | Retrieve available ingredients |
 
 The frontend uses Axios to communicate with the backend.
 
