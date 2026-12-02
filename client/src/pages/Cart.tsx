@@ -67,63 +67,65 @@ function Cart() {
           <div className="row g-4">
             <div className="col-12 col-lg-8">
               <div className="card">
-              <ul className="list-group">
-                {cartItems.map((item) => (
-                  <li key={item.pizza.id} className="list-group-item">
-                    <div className="d-flex justify-content-between align-items-center gap-3">
-                      <div className="d-flex align-items-center gap-3">
-                        <img
-                          src={item.pizza.image}
-                          alt={item.pizza.name}
-                          className="rounded"
-                          style={{
-                            width: "64px",
-                            height: "64px",
-                            objectFit: "cover",
+                <ul className="list-group">
+                  {cartItems.map((item) => (
+                    <li key={item.pizza.id} className="list-group-item">
+                      <div className="d-flex justify-content-between align-items-center gap-3">
+                        <div className="d-flex align-items-center gap-3">
+                          <img
+                            src={item.pizza.image}
+                            alt={item.pizza.name}
+                            className="rounded"
+                            style={{
+                              width: "64px",
+                              height: "64px",
+                              objectFit: "cover",
+                            }}
+                          />
+
+                          <div>
+                            <div className="d-flex align-items-center gap-2 mb-2">
+                              <div className="d-flex gap-2 justify-content-center">
+                                <h2 className="card-title h6">
+                                  {item.pizza.name}
+                                </h2>
+                                <i
+                                  className="bi bi-square-fill"
+                                  style={{
+                                    color:
+                                      item.pizza.type === "veg"
+                                        ? "green"
+                                        : "red",
+                                    fontSize: "12px",
+                                  }}
+                                />
+                              </div>
+                            </div>
+                            <p className="mb-0">₹{item.pizza.price} each</p>
+                          </div>
+                        </div>
+
+                        <PizzaCartControl
+                          pizza={item.pizza}
+                          onRemove={() => {
+                            setAlert({
+                              message: `${item.pizza.name} removed from cart.`,
+                              type: "info",
+                            });
                           }}
                         />
 
-                        <div>
-                          <div className="d-flex align-items-center gap-2 mb-2">
-                            <div className="d-flex gap-2 justify-content-center">
-                              <h2 className="card-title h6">
-                                {item.pizza.name}
-                              </h2>
-                              <i
-                                className="bi bi-square-fill"
-                                style={{
-                                  color:
-                                    item.pizza.type === "veg" ? "green" : "red",
-                                  fontSize: "12px",
-                                }}
-                              />
-                            </div>
-                          </div>
-                          <p className="mb-0">₹{item.pizza.price} each</p>
-                        </div>
+                        <strong>₹{item.pizza.price * item.quantity}</strong>
                       </div>
-
-                      <PizzaCartControl
-                        pizza={item.pizza}
-                        onRemove={() => {
-                          setAlert({
-                            message: `${item.pizza.name} removed from cart.`,
-                            type: "info",
-                          });
-                        }}
-                      />
-
-                      <strong>₹{item.pizza.price * item.quantity}</strong>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-    <div className="card-body">
-      <p className="text-end fw-bold mb-0">
-        Subtotal: ₹{pizzaTotal.toFixed(2)}
-      </p>
-            </div>
-            </div>
+                    </li>
+                  ))}
+                </ul>
+                <div className="card-body">
+                  <p className="text-end fw-bold mb-0">
+                    Subtotal: ₹{pizzaTotal.toFixed(2)}
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="col-12 col-lg-4">
