@@ -3,7 +3,7 @@ import "dotenv/config";
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(`${process.env.MONGODB_URL}/pizzeria`);
+    await mongoose.connect(`${process.env.MONGODB_URL || "mongodb://127.0.0.1:27017"}/pizzeria`);
     console.log("MongoDB connected");
   } catch (error) {
     console.error("MongoDB connection failed: ", error);

@@ -66,7 +66,8 @@ function Cart() {
         <>
           <div className="row g-4">
             <div className="col-12 col-lg-8">
-              <ul className="list-group card">
+              <div className="card">
+              <ul className="list-group">
                 {cartItems.map((item) => (
                   <li key={item.pizza.id} className="list-group-item">
                     <div className="d-flex justify-content-between align-items-center gap-3">
@@ -116,8 +117,13 @@ function Cart() {
                     </div>
                   </li>
                 ))}
-              <p className="text-end px-2 fw-bold mt-3">Subtotal: ₹{pizzaTotal}</p>
               </ul>
+    <div className="card-body">
+      <p className="text-end fw-bold mb-0">
+        Subtotal: ₹{pizzaTotal.toFixed(2)}
+      </p>
+            </div>
+            </div>
             </div>
 
             <div className="col-12 col-lg-4">
